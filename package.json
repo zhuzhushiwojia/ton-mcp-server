@@ -1,0 +1,33 @@
+{
+  "name": "ton-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP Server for Tolk Compiler - enables LLMs to compile Tolk smart contracts",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "test": "node test/test-compiler.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ton",
+    "tolk",
+    "compiler",
+    "smart-contract"
+  ],
+  "author": "牛马",
+  "license": "MIT",
+  "dependencies": {
+    "@ton/tolk-js": "^1.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

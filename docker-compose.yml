@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  ton-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ton-mcp-server:latest
+    container_name: ton-mcp-server
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    # MCP Server runs via stdio, no ports exposed
+    # Can be used with docker exec for interactive testing
+    volumes:
+      # Optional: mount source directory for development
+      # - ./src:/app/src
+      - /tmp/tolk-compile:/tmp/tolk-compile
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "node", "-e", "console.log('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+# Development/Test service with hot reload
+  ton-mcp-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ton-mcp-server:dev
+    container_name: ton-mcp-server-dev
+    profiles:
+      - dev
+    stdin_open: true
+    tty: true
+    volumes:
+      - ./src:/app/src
+      - ./package.json:/app/package.json
+      - ./tsconfig.json:/app/tsconfig.json
+    environment:
+      - NODE_ENV=development
+    command: npm run dev
